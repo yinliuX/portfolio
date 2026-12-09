@@ -1,0 +1,157 @@
+/* Phase 10.4.2 — a quiet signature, a generous reading page, equal exhibits. */
+:root { --body-size: 16px; --caption-size: 13px; }
+html { --sans: "DM Sans", "Corner Sans SC", "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; font-synthesis: none; }
+html .language-switch button:lang(zh-CN) { font-family: "Corner Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+html .site-header nav a, html .language-switch button { font-weight: 500; }
+html .language-switch button { font-size: 13px; }
+html .hero h1 {
+  font-size: clamp(64px, min(7.3vw, 12.4svh), 110px);
+  line-height: .96; letter-spacing: -.035em; font-weight: 500;
+  color: #fff4df; text-shadow: 0 2px 21px #0712399e;
+}
+html .hero h1 .title-tail { font-size: 1.025em; margin: .035em 0 0 .065em; color: #ffe3b8; }
+html[lang="zh-CN"] .hero h1 { font-size: clamp(45px, min(6.3vw, 11.4svh), 94px); line-height: 1.18; letter-spacing: .045em; }
+html[lang="zh-CN"] .hero h1 > span:first-child { font-size: .75em; letter-spacing: .12em; }
+html[lang="zh-CN"] .hero h1 .title-tail { font-size: 1em; margin: .11em 0 0; }
+html .hero-type .hero-positioning { margin-top: clamp(20px, 2.5svh, 28px); gap: .2em .85em; font-size: 15px; }
+html .hero-positioning strong { font-weight: 500; font-size: 1.45em; }
+html .hero-positioning span { font-weight: 400; }
+html .hero-type .hero-subtitle { font-size: 16px; font-weight: 400; line-height: 1.6; max-width: 44ch; margin-top: 12px; }
+html[lang="zh-CN"] .hero-type .hero-subtitle { max-width: 27em; line-height: 1.75; }
+html .works-button { min-height: 46px; border-radius: 2px; background: #f5dec0; border: 1px solid #f5dec0; color: #252238; padding: 12px 24px; box-shadow: 0 3px 12px #0c173c40; font-size: 15px; }
+html .works-button::before { content: none; }
+html .works-button strong { font-weight: 500; }
+html .works-button:hover { background: #fff0d4; }
+html .hero-shortcuts { display: flex; justify-content: center; gap: 24px; margin-top: 12px; font-size: 13px; }
+html:is([data-prelude-state="pending"], [data-prelude-state="waiting"], [data-opening="playing"]) .hero-shortcuts { visibility: hidden; }
+.hero-shortcuts a { min-height: 36px; display: inline-flex; align-items: center; text-underline-offset: 5px; }
+.hero-shortcuts a:hover { text-decoration: underline; }
+html .descent { text-decoration: none; font-size: 14px; }
+html .descent span { text-decoration: none; }
+html .motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 13px; border: 1px solid #dac39b70; border-radius: 3px; background: #17213cdb; color: #fff1d9; box-shadow: 0 3px 12px #10152933; font-weight: 400; font-size: 13px; backdrop-filter: blur(8px); }
+html .motion-toggle::before { content: "≈"; font: 500 25px/1 var(--fine); color: #ffe3b8; }
+html .motion-toggle[aria-pressed="true"]::before { content: "–"; }
+html .motion-toggle:hover { background: #27334b; border-color: #ffe3b8; }
+html .paper { font-size: var(--body-size); line-height: 1.62; }
+html[lang="zh-CN"] .paper { line-height: 1.75; }
+html .paper .folio-main { width: min(1184px, calc(100% - 2 * var(--edge))); }
+html .paper .folio-title { font-size: clamp(46px, 5.8vw, 80px); line-height: 1.04; letter-spacing: -.025em; }
+html[lang="zh-CN"] .paper .folio-title { font-size: clamp(35px, 4.6vw, 64px); line-height: 1.22; font-weight: 500; letter-spacing: .025em; }
+html .paper .folio-intro { font-size: 17px; line-height: 1.65; max-width: 58ch; }
+html[lang="zh-CN"] .paper .folio-intro { line-height: 1.78; max-width: 32em; }
+html .paper :is(.case-section, .case-overview, .case-notes, .bio-prose, .assignment-heading, .course-task, .course-skill) p { font-size: 16px; line-height: 1.65; }
+html[lang="zh-CN"] .paper :is(.case-section, .case-overview, .case-notes, .bio-prose, .assignment-heading, .course-task, .course-skill) p { line-height: 1.78; }
+html .paper :is(.case-section, .case-overview, .bio-prose) p { max-width: 66ch; }
+html[lang="zh-CN"] .paper :is(.case-section, .case-overview, .bio-prose) p { max-width: 34em; }
+html .paper :is(figcaption, .work-meta, .result-count, .case-release small, .course-credits, .credits dl, .production-facts, .course-skill dl, .course-skill blockquote) { font-size: 13px; line-height: 1.6; }
+html .paper :is(.return-link, .paper-button, .filter-group button, .paper-footer a) { font-size: 14px; font-weight: 500; }
+html .paper :is(.case-section, .case-overview, .catalogue-section) h2 { font-size: clamp(28px, 2.8vw, 38px); line-height: 1.25; }
+html[lang="zh-CN"] .paper :is(.case-section, .case-overview, .catalogue-section) h2 { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.4; }
+html .paper :is(.case-notes, .exploration-entry) h3 { font-size: 24px; line-height: 1.35; }
+html[lang="zh-CN"] .paper :is(.case-notes, .exploration-entry) h3 { font-size: 22px; }
+html .paper .journal-opening { box-shadow: none; }
+html .paper :is(.cloud-plate, .wall-plate, .postcard-art, .work-list .cover) { border: 0; outline: 0; padding: 0; box-shadow: none; }
+html .paper :is(.cloud-plate, .wall-plate, .postcard-art)::after { content: none; }
+html .paper .wall-opening { grid-template-columns: minmax(0, 1fr) minmax(134px, .27fr); gap: 32px; padding: 8px 0 20px; border: 0; background: transparent; }
+html .paper .wall-opening .folio-intro { max-width: 48ch; margin-top: 10px; }
+html .paper .catalogue-controls { margin-top: 9px; border-block: 1px solid var(--rule); }
+html .paper .catalogue-results { padding-top: 20px; }
+html .paper .catalogue-results > .result-count { position: static; margin: 0 0 18px; }
+html .paper .work-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 38px 28px; margin-top: 0; }
+html .paper .work-list > .work-card { flex: 0 0 calc((100% - 56px) / 3); min-width: 0; }
+html .paper .work-list[data-count="4"] > .work-card { flex-basis: calc((100% - 28px) / 2); }
+html .paper .work-list .project-card { display: block; height: 100%; padding: 0; border: 0; }
+html .paper .work-list .cover { aspect-ratio: 16 / 10; background: #e5dac7; }
+html .paper .work-list .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+html .paper .work-list .cover.portrait img { object-fit: contain; background: #ebe4d8; }
+html .paper .work-list .cover.product img { transform: scale(1.2); transform-origin: 73% 50%; }
+html .paper .work-list .card-body { padding-top: 15px; }
+html .paper .work-list .card-body h3 { font-size: clamp(28px, 2.35vw, 36px); line-height: 1.14; margin-block: 9px 12px; }
+html[lang="zh-CN"] .paper .work-list .card-body h3:not([lang="en"]) { font-size: clamp(26px, 2.2vw, 33px); line-height: 1.35; }
+html .paper .card-summary { font-size: 15px; line-height: 1.65; }
+html[lang="zh-CN"] .paper .card-summary { line-height: 1.78; }
+html .paper .work-list .work-meta { margin: 0; font-size: 13px; }
+html .paper .project-card:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: .15em; }
+html .paper .cloud-opening { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 48px; padding: 30px; background: linear-gradient(95deg, #f1e5e4, #e8e0e9); }
+html .paper .about-page .folio-title { font: 500 22px/1.4 var(--fine); letter-spacing: .02em; }
+html .paper .profile-signature { border: 0; padding: 0; margin-top: 18px; }
+html .paper .profile-signature h2 { font-size: clamp(40px, 4vw, 58px); font-weight: 500; margin: 0; }
+html[lang="zh-CN"] .paper .profile-signature h2 { font-size: clamp(34px, 3.4vw, 48px); }
+html .paper .profile-signature p { font-size: 15px; }
+html .paper .profile-lead p { font-size: 17px; line-height: 1.7; }
+html .paper .cloud-plate { aspect-ratio: 1.6; }
+html .paper .about-page .bio-prose { display: block; max-width: 67ch; margin-inline: auto; }
+html .paper .about-page .bio-prose p + p { margin-top: 1.1em; }
+.course-index { display: flex; flex-wrap: wrap; gap: 9px; padding-block: 13px 20px; border-bottom: 1px solid var(--rule); }
+.course-index button { cursor: pointer; min-height: 44px; min-width: 64px; background: transparent; border: 1px solid var(--rule); border-radius: 2px; color: var(--teal); font-size: 14px; }
+.course-index button:hover { background: var(--wash); }
+.course-assignment h2 { scroll-margin-top: calc(var(--header) + 20px); }
+html .paper .course-missing { font-size: 15px; border-inline-start: 2px solid var(--rule); background: transparent; }
+html .paper .case-opening { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; }
+html .paper .case-opening[data-case="neon-strike"] .folio-title { font-size: clamp(42px, 4.2vw, 61px); max-width: none; text-wrap: nowrap; }
+html .paper .case-opening[data-case="dissociative-memory"] { --cover-ratio: 1120 / 700; }
+html[lang="en"] .paper .case-opening[data-case="dissociative-memory"] .folio-title { font-size: clamp(34px, 4vw, 57px); }
+html .paper .case-opening[data-case="the-sea-remembers"] { --cover-ratio: 960 / 474; }
+.edition-paths { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-block: 16px; }
+html .paper .case-opening .image-opener { padding: 0; border: 0; box-shadow: none; }
+html .paper .case-section { padding-block: 32px; }
+html .paper .case-notes { gap: 24px 42px; }
+html .paper .postcard { padding: 28px; gap: 38px; border: 0; }
+html .paper .postcard .contact-card { padding-top: 18px; box-shadow: none; background: none; }
+html .paper .postcard .email-address { font-size: clamp(24px, 2.55vw, 38px); }
+html .paper .contact-page .case-exits { margin-top: 20px; }
+html .paper .contact-page { padding-bottom: 0; }
+.process-history { margin-block: 32px; border-block: 1px solid var(--rule); }
+.process-history > summary { min-height: 48px; padding-block: 12px; cursor: pointer; color: var(--teal); }
+html .paper .process-feature h2 { max-width: 28ch; }
+.decision-note { padding: 16px 20px; border-inline-start: 2px solid var(--frame); background: #ffffff45; }
+.source-notes { margin-top: 28px; }
+#resource-credits h2, #h5-edition, #original-edition { scroll-margin-top: calc(var(--header) + 20px); }
+.source-notes h3 { font-size: 24px; }
+.font-sources { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 32px; padding: 0; list-style: none; }
+.font-sources a { text-decoration: underline; text-underline-offset: 4px; }
+.font-sources small { display: block; font-size: 13px; }
+html .paper-footer { gap: 10px 28px; }
+@media (max-width: 1000px) and (min-width: 661px) {
+  html .paper .work-list > .work-card { flex-basis: calc((100% - 28px) / 2); }
+}
+@media (max-width: 740px) {
+  html .hero h1 { font-size: clamp(43px, 11.4vw, 76px); }
+  html[lang="zh-CN"] .hero h1 { font-size: clamp(38px, 11.6vw, 68px); }
+  html .hero-type .hero-positioning { font-size: 13px; margin-top: 23px; }
+  html .hero-type .hero-subtitle { font-size: 15px; max-width: 31ch; }
+  html .hero-type .hero-shortcuts { font-size: 13px; }
+  html .motion-toggle { right: 12px; bottom: 12px; font-size: 13px; }
+  html .paper .case-opening { grid-template-columns: minmax(0, 1fr); }
+  html .paper .case-opening[data-case="neon-strike"] .folio-title { font-size: clamp(38px, 9vw, 58px); }
+}
+@media (min-width: 741px) {
+  html .enhanced .frame:not(:hover, :focus-visible) .object-tag { opacity: 1; }
+  html .enhanced .frame .object-tag { top: calc(100% + 5px); font-size: 13px; font-weight: 500; padding: 4px 7px; background: #e8d0a8f2; border: 1px solid #a67b4d; box-shadow: 0 2px 3px #26182938; }
+  html .enhanced .frame .object-tag::after { content: "↗"; font-size: 11px; }
+  html .enhanced .frame:is(:hover, :focus-visible) .object-tag { background: #fff1cf; }
+}
+@media (max-width: 660px) {
+  .course-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .course-index button { min-width: 0; padding-inline: 4px; }
+  html .paper .folio-main { width: calc(100% - 36px); }
+  html .paper :is(.cloud-opening, .wall-opening) { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+  html .paper .cloud-opening { padding: 20px; }
+  html .paper .wall-plate { width: 94px; height: 27px; aspect-ratio: auto; }
+  html .paper .cloud-plate { aspect-ratio: 2; }
+  html .paper .work-list > .work-card, html .paper .work-list[data-count="4"] > .work-card { flex-basis: 100%; }
+  html .paper .work-list { gap: 32px; }
+  html .paper .work-list .card-body h3 { font-size: 32px; }
+  html .paper .postcard { padding: 20px; gap: 25px; }
+  html .paper .folio-intro { font-size: 16px; }
+  .font-sources { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 350px) {
+  html .hero .descent { bottom: 58px; }
+  html .hero-type .hero-positioning { display: grid; gap: 8px; }
+  html .hero-positioning span { padding: 0; border: 0; }
+  html .hero h1 { font-size: 39px; }
+  html[lang="zh-CN"] .hero h1 { font-size: 38px; }
+  html .hero-type .hero-subtitle { font-size: 15px; max-width: 27ch; }
+  html .paper .postcard { padding: 15px; }
+}

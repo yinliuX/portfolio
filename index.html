@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121c3d">
+  <meta name="description" data-l10n-content="homeDescription" content="Yiming Hu’s illustrated Game Design portfolio, from a night sky to a secret base.">
+  <title>A Little Corner of the Universe</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const system = matchMedia("(prefers-reduced-motion: reduce)");
+      const navigation = performance.getEntriesByType("navigation")[0];
+      const key = "little-corner.opening.10.3.6";
+      const controls = new AbortController();
+      let seen, language = params.get("lang"), motion = params.get("motion");
+      try {
+        const lastVisit = Number(localStorage.getItem(key));
+        seen = sessionStorage.getItem(key) || (lastVisit && Date.now() - lastVisit < 8 * 60 * 60 * 1000);
+        if (!["zh", "en"].includes(language)) language = localStorage.getItem("little-corner.lang");
+        if (!["on", "off"].includes(motion)) motion = localStorage.getItem("little-corner.motion");
+      } catch { /* The sequence is still optional in restricted file viewers. */ }
+      if (seen || system.matches || motion === "off" || document.hidden ||
+          !["", "#home"].includes(location.hash) || params.has("focus") ||
+          ["back_forward", "reload"].includes(navigation?.type) ||
+          (document.referrer && new URL(document.referrer).pathname.endsWith("/folio.html"))) return;
+
+      let progress = 0;
+      let state = "pending";
+      const shell = () => document.querySelector(".prelude");
+      root.dataset.preludeState = state;
+      const listener = { passive: true, signal: controls.signal };
+      try {
+        sessionStorage.setItem(key, "seen");
+        localStorage.setItem(key, String(Date.now()));
+      } catch { /* Optional visit memory. */ }
+
+      function show() {
+        if (state !== "pending") return;
+        const element = shell();
+        if (!element || getComputedStyle(element).position !== "fixed") return;
+        if (language === "zh") {
+          element.lang = "zh-CN";
+          element.querySelector(".prelude-copy").textContent = "正在为你展开一方小天地……";
+          element.querySelector("button").textContent = "跳过开场";
+        }
+        state = root.dataset.preludeState = "waiting";
+        performance.mark("portfolio:prelude-show");
+        element.hidden = false;
+        update(progress);
+      }
+
+      function update(value) {
+        progress = value;
+        const meter = shell()?.querySelector("[role=progressbar]");
+        meter?.setAttribute("aria-valuenow", String(value));
+        meter?.style.setProperty("--ready", value / 100);
+      }
+
+      function finish(handoff = false) {
+        const wasVisible = state === "waiting";
+        controls.abort();
+        clearTimeout(showTimer);
+        clearTimeout(deadline);
+        state = handoff && wasVisible ? "handoff" : "done";
+        root.dataset.preludeState = state;
+        if (wasVisible) performance.mark("portfolio:prelude-release");
+        if (shell()) shell().hidden = state === "done";
+        return wasVisible;
+      }
+
+      function skip() {
+        if (state === "done") return;
+        finish();
+        document.dispatchEvent(new Event("portfolio:opening-skip"));
+      }
+
+      const showAt = performance.now() + 180;
+      const showTimer = setTimeout(show, 180);
+      const deadline = setTimeout(() => {
+        performance.mark("portfolio:prelude-timeout");
+        skip();
+      }, 3800);
+      window.portfolioPrelude = { get state() { return state; }, update, finish };
+      document.addEventListener("load", event => {
+        if (event.target.id === "motion-styles" && performance.now() >= showAt) show();
+      }, { capture: true, signal: controls.signal });
+      for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+        addEventListener(type, event => {
+          if (event.target.closest?.(".prelude button")) {
+            if (type === "keydown" && event.key === "Escape") skip();
+            return;
+          }
+          if (type === "keydown" && event.key === "Tab" && state === "waiting" &&
+              !event.shiftKey && document.activeElement === document.body) {
+            event.preventDefault();
+            shell().querySelector("button").focus();
+            return;
+          }
+          skip();
+        }, { ...listener, passive: type !== "keydown" });
+      }
+      document.addEventListener("click", event => {
+        if (event.target.closest(".prelude button")) {
+          skip();
+          document.querySelector(".works-button")?.focus({ preventScroll: true });
+        }
+      }, listener);
+      ["hashchange", "pagehide"].forEach(type => addEventListener(type, skip, listener));
+      addEventListener("scroll", () => { if (scrollY > 4) skip(); }, listener);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) skip(); }, listener);
+      system.addEventListener?.("change", skip, listener);
+    })();
+  </script>
+  <script src="journal-navigation.js"></script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="interior.css">
+  <link rel="stylesheet" href="interior-previews.css">
+  <link rel="stylesheet" href="scene-polish.css">
+  <link rel="stylesheet" href="bilingual.css">
+  <link rel="stylesheet" href="art-direction.css">
+  <link rel="stylesheet" href="journal-navigation.css">
+  <link rel="stylesheet" href="motion-design.css" id="motion-styles">
+  <link rel="stylesheet" href="sky-awakening.css">
+  <link rel="preload" href="art/sky-opening.webp" as="image" fetchpriority="high">
+  <noscript><style>
+    .room-beat { background: #57415d url("interior/room-gallery.webp") center / cover; }
+    .base-beat { background: #633a41 url("interior/base.webp") center / cover; }
+  </style></noscript>
+  <script defer src="profile-data.js"></script>
+  <script defer src="locale-data.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="art/layers.js"></script>
+  <script defer src="interior/layers.js"></script>
+  <script defer src="works-data.js"></script>
+  <script defer src="refinement-data.js"></script>
+  <script defer src="room-works.js"></script>
+  <script defer src="motion-design.js"></script>
+  <script defer src="sky-awakening.js"></script>
+  <script defer src="valley-wind.js"></script>
+  <script defer src="motion.js" onerror="document.documentElement.dataset.cameraFallback = ''"></script>
+  <link rel="stylesheet" href="final-refinement.css">
+  <link rel="stylesheet" href="navigation-simplification.css">
+  <link rel="stylesheet" href="valley-about.css">
+</head>
+<body>
+  <a class="skip-link" href="folio.html#works" data-l10n="skipWorks">Skip to works</a>
+  <header class="site-header">
+    <a class="signature" href="#home" data-l10n-label="homeLabel"><span aria-hidden="true">✦</span> <span class="wordmark" data-l10n="name">Yiming Hu</span></a>
+    <nav data-l10n-label="portfolioNav" aria-label="Portfolio">
+      <a href="folio.html#about" id="top-about" data-l10n="aboutNav">About</a>
+      <a href="folio.html#works" data-l10n="worksNav">Works</a>
+      <a href="folio.html#process" data-l10n="processNav">Process</a>
+      <a href="folio.html#contact" data-l10n="contactNav">Contact</a>
+    </nav>
+    <div class="language-switch" role="group" data-l10n-label="languageGroup" aria-label="Site language">
+      <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-language="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="false">中文</button>
+    </div>
+  </header>
+  <main id="home" class="journey" tabindex="-1">
+    <div class="prelude" hidden>
+    <div class="prelude-sky" aria-hidden="true"></div>
+    <svg class="prelude-moon" viewBox="0 0 72 72" aria-hidden="true">
+      <path fill="currentColor" d="M35 6C19 8 7 21 7 38c0 16 13 29 30 29 12 0 23-6 28-16-6 5-13 7-21 6-16-2-28-16-26-32 1-7 8-15 17-19Z"/>
+    </svg>
+    <div class="prelude-note">
+      <p class="prelude-copy" id="prelude-copy">A little world is waking…</p>
+      <div class="prelude-meter" role="progressbar" aria-labelledby="prelude-copy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      <button class="prelude-skip" type="button">Skip opening</button>
+    </div>
+    </div>
+    <div class="camera" aria-hidden="true">
+      <div class="room-view interior-view" hidden><div class="interior-plate room-plate"></div></div>
+      <div class="base-view interior-view" hidden><div class="interior-plate base-plate">
+        <img class="contact-inlay" data-src="interior/contact-inlay.webp" width="183" height="98" alt="" decoding="async">
+      </div></div>
+      <div class="window-light" hidden></div>
+    </div>
+    <div class="story">
+      <section class="hero" aria-labelledby="portfolio-title">
+        <div class="hero-type">
+          <h1 id="portfolio-title"><span><span data-l10n="titleLineOne">A Little Corner</span></span> <span class="title-tail"><span data-l10n="titleLineTwo">of the Universe</span></span></h1>
+          <p class="hero-positioning"><strong data-l10n="name">Yiming Hu</strong><span data-l10n="portfolioLabel">Game Design Portfolio</span></p>
+          <a href="folio.html#works" class="works-button"><strong data-l10n="exploreWorks">Explore Selected Works</strong></a>
+        </div>
+        <a class="descent" href="#moon"><b data-l10n="scrollCue">Scroll to explore</b> <span aria-hidden="true">↓</span></a>
+      </section>
+      <section class="moon-beat" id="moon" data-l10n-label="moon" tabindex="-1"></section>
+      <section class="cloud-beat" id="clouds" data-l10n-label="clouds" tabindex="-1"></section>
+      <section class="valley-beat" aria-labelledby="about-title">
+        <span class="valley-anchor" id="valley" tabindex="-1"></span>
+        <div class="about-copy">
+          <h2 id="about-title" data-l10n="about">About Me</h2>
+          <p data-l10n="shortBio">I’m a second-year Game Design student at BNBU.</p>
+          <div class="about-links">
+            <a class="text-link" id="profile-link" href="folio.html?from=valley&amp;trigger=profile-link#about"><span data-l10n="readBio">Read About Me</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="path-beat" id="path" data-l10n-label="path" tabindex="-1"></section>
+      <section class="house-beat" id="house" data-l10n-label="house" tabindex="-1">
+        <a class="house-link" href="#room"><b data-l10n="enterRoom">Enter the Room</b></a>
+      </section>
+      <section class="window-beat" id="window" data-l10n-label="window" tabindex="-1"></section>
+      <section class="room-beat" id="room" aria-labelledby="room-title" tabindex="-1">
+        <div class="scene-controls" data-scene="room">
+          <div class="object-links" role="group" data-l10n-label="roomObjects">
+            <a class="object-link frame" id="frame-before-we-wake" data-wall="before-we-wake" data-point="974,258" data-hit="263,218" href="folio.html?from=room&amp;trigger=frame-before-we-wake#project-before-we-wake" aria-label="View Before We Wake"><span class="object-tag" aria-hidden="true">Before We Wake</span></a>
+            <a class="object-link frame" id="frame-neon-strike" data-wall="neon-strike" data-point="1220,233" data-hit="126,124" href="folio.html?from=room&amp;trigger=frame-neon-strike#project-neon-strike" aria-label="View NEON STRIKE"><span class="object-tag" aria-hidden="true">NEON STRIKE</span></a>
+            <a class="object-link frame" id="frame-catcare-plus" data-wall="catcare-plus" data-point="1221,374" data-hit="122,105" href="folio.html?from=room&amp;trigger=frame-catcare-plus#project-catcare-plus" aria-label="View CatCare+"><span class="object-tag" aria-hidden="true">CatCare+</span></a>
+            <a class="object-link folio" id="room-folio" data-point="1077,465" data-hit="173,56" href="folio.html?from=room&amp;trigger=room-folio#works" data-l10n-label="folioLabel" aria-label="Open the folio to browse Selected Works and Coursework"><span class="object-tag" aria-hidden="true"><b data-l10n="folioTag">Open folio</b></span></a>
+          </div>
+          <div class="scene-caption">
+            <h2 id="room-title" data-l10n="room">Inside the Room</h2>
+            <p data-l10n="roomPrompt">Three projects on the wall, the full collection in the folio.</p>
+            <div class="scene-links">
+              <a class="under-table" href="#base"><span data-l10n="underTable">Under the Table</span> <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="desk-beat" id="desk" data-l10n-label="desk" tabindex="-1"></section>
+      <section class="base-beat" id="base" aria-labelledby="base-title" tabindex="-1">
+        <div class="scene-controls" data-scene="base">
+          <div class="scene-caption">
+            <h2 id="base-title" data-l10n="base">The Secret Base</h2>
+          </div>
+          <div class="object-links" role="group" data-l10n-label="baseObjects">
+            <a class="object-link notebook" id="base-notebook" data-point="400,714" data-hit="315,105" href="folio.html?from=base&amp;trigger=base-notebook#process" data-l10n-label="notebookLabel" aria-label="Open the process notebook, sketches and design iterations">
+              <span class="object-tag" aria-hidden="true">
+                <b data-l10n="notebookTag">Process notebook</b>
+              </span>
+            </a>
+            <a class="object-link postcard-object" id="base-postcard" data-point="669,745" data-hit="156,70" href="folio.html?from=base&amp;trigger=base-postcard#contact" data-l10n-label="postcardLabel" aria-label="Contact me, open the postcard">
+              <span class="contact-sheet" aria-hidden="true">
+                <strong class="contact-ink"><b data-l10n="postcardTag">Contact</b></strong>
+              </span>
+            </a>
+            <button class="object-link lamp" data-point="901,366" type="button" data-l10n-label="lampLabel" aria-label="Toggle the lamp" aria-pressed="false"><span class="lamp-mark" aria-hidden="true">✧</span><span class="lamp-tag" aria-hidden="true" data-l10n="lampDim">Dim the lamp</span></button>
+          </div>
+        </div>
+      </section>
+      <div id="landing" aria-hidden="true"></div>
+    </div>
+  </main>
+  <button class="motion-toggle" type="button" aria-pressed="false" data-l10n="reducedMotion" hidden>Reduce motion</button>
+</body>
+</html>

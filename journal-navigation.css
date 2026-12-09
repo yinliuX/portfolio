@@ -1,0 +1,86 @@
+:root { --night-rail: #132143; --rail-gold: #f4cb91; }
+.folio-document { background: #f5ecda; color-scheme: light; }
+
+.site-header, .paper .site-header {
+  color: #fff1d7;
+  background: color-mix(in srgb, var(--night-rail) 91%, transparent);
+  box-shadow: 0 1px #f6d59c3d;
+  text-shadow: none;
+}
+.paper .site-header { --header: 74px; background: var(--night-rail); }
+.paper .site-header .signature .wordmark { color: inherit; font-size: clamp(23px, 2.1vw, 31px); }
+.paper .site-header .signature span:first-child,
+.paper .site-header .language-switch button[aria-pressed="true"] { color: var(--rail-gold); }
+.paper .site-header nav { font-size: 15px; }
+.paper .site-header nav a { font-weight: 650; }
+.site-header nav a:is(:hover, [aria-current]), .paper .site-header nav a:is(:hover, [aria-current]) {
+  text-decoration-color: var(--rail-gold);
+}
+.site-header a:focus-visible, .paper .site-header :focus-visible { outline: 2px solid var(--rail-gold); outline-offset: 1px; }
+
+@media (max-width: 660px) {
+  .paper .site-header { --header: 88px; }
+  .paper .site-header nav { border-top-color: #ffefd526; }
+}
+
+.site-header { view-transition-name: journal-rail; }
+::view-transition { pointer-events: none; }
+::view-transition-group(journal-rail) { animation: none; z-index: 2; }
+::view-transition-old(journal-rail) { display: none; }
+::view-transition-new(journal-rail) { animation: none; }
+
+:root {
+  --journal-time: 245ms;
+  --journal-edge: inset(0 10% 0 0);
+  --journal-shift: 8px 0;
+}
+:root:active-view-transition-type(scene) {
+  --journal-time: 425ms;
+  --journal-edge: inset(0 32% 0 0);
+  --journal-shift: 19px 0;
+}
+:root:active-view-transition-type(frame) {
+  --journal-edge: inset(12% 15% 17%);
+  --journal-shift: 0 11px;
+}
+:root:active-view-transition-type(notebook) {
+  --journal-edge: inset(38% 0 0);
+  --journal-shift: 0 21px;
+}
+:root:active-view-transition-type(postcard) {
+  --journal-edge: inset(0 24% 18% 0);
+  --journal-shift: 14px 12px;
+}
+:root:active-view-transition-type(return) {
+  --journal-edge: inset(0 0 0 24%);
+  --journal-shift: -14px 0;
+}
+::view-transition-group(root) { animation-duration: var(--journal-time); }
+::view-transition-old(root) { animation: var(--journal-time) both journal-hold; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  animation: var(--journal-time) cubic-bezier(.23,.65,.23,1) both journal-reveal;
+  mix-blend-mode: normal;
+}
+
+@keyframes journal-hold { to { opacity: 1; } }
+@keyframes journal-reveal {
+  from { opacity: .65; translate: var(--journal-shift); clip-path: var(--journal-edge); }
+  to { opacity: 1; translate: none; clip-path: inset(0); }
+}
+
+@media (max-width: 740px), (pointer: coarse) {
+  :root, :root:active-view-transition-type(scene) {
+    --journal-time: 215ms;
+    --journal-edge: inset(0);
+    --journal-shift: 0 5px;
+  }
+  ::view-transition-new(root) { animation-name: journal-settle; }
+}
+@keyframes journal-settle {
+  from { opacity: .76; translate: var(--journal-shift); }
+  to { opacity: 1; translate: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}

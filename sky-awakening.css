@@ -1,0 +1,126 @@
+/* The sky stays registered to the painted camera planes. Each moving layer
+   is a small sprite or a pre-baked light pass from the clean painting. */
+.sky-wash, .opening-night {
+  position: absolute;
+  pointer-events: none;
+}
+.opening-night { inset: -1px; background: #080d27; opacity: 0; }
+.sky-wash { background-size: 100% 100%; background-repeat: no-repeat; }
+.violet-wash {
+  left: 7.177%; top: 0; width: 88.517%; height: 63.762%;
+  background-image: url("art/violet-wash.webp");
+  transform-origin: 43% 36%;
+  opacity: .46;
+  animation: violet-current 14s -4s ease-in-out infinite;
+}
+.lunar-wash {
+  left: 21.83%; top: 0; width: 63.397%; height: 60.042%;
+  background-image: url("art/lunar-wash.webp");
+  transform-origin: 48% 34%;
+  opacity: .52;
+  animation: moon-wash 10.8s -1.4s ease-in-out infinite;
+}
+@keyframes violet-current {
+  0%, 100% { opacity: .22; transform: translate(-3.8%, 4%) scale(.96); }
+  48% { opacity: .81; transform: translate(3.9%, -3.8%) scale(1.05); }
+}
+@keyframes moon-wash {
+  0%, 100% { opacity: .34; transform: scale(.91); }
+  46% { opacity: .79; transform: scale(1.13); }
+}
+
+.camera.awakened-sky [data-plane^="stars-"] > .paint { animation: none; opacity: .59; }
+.registered-star {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.stellar-flare, .stellar-rays { position: absolute; inset: 0; }
+.stellar-flare {
+  background: url("art/painted-stars.webp") no-repeat;
+  background-size: 400% 400%;
+  opacity: .22;
+  animation: painted-flicker var(--period) var(--phase) ease-in-out infinite;
+}
+.principal-star .stellar-flare { animation-name: painted-bloom; }
+.stellar-rays {
+  inset: 26% 22%;
+  background:
+    radial-gradient(ellipse 49% 5% at center, #ffe2b8cc, #ffe0b951 40%, transparent),
+    radial-gradient(ellipse 4% 49% at center, #fff2d2b3, #dbccf052 46%, transparent);
+  opacity: 0;
+  animation: painted-rays 13.8s -4.9s ease-in-out infinite;
+}
+[data-plane="stars-2"] .stellar-rays { animation-delay: -8s; }
+[data-plane="stars-1"] .stellar-rays { animation-delay: -.8s; }
+@keyframes painted-flicker {
+  0%, 55%, 100% { opacity: .14; transform: scale(.88); }
+  18% { opacity: .99; transform: scale(1.41); }
+  31% { opacity: .68; transform: scale(1.16); }
+}
+@keyframes painted-bloom {
+  0%, 59%, 100% { opacity: .11; transform: scale(.89); }
+  15% { opacity: 1; transform: scale(1.24); }
+  30% { opacity: .9; transform: scale(1.16); }
+  44% { opacity: .36; transform: scale(1.03); }
+}
+@keyframes painted-rays {
+  0%, 14%, 100% { opacity: 0; transform: scale(.60) rotate(-6deg); }
+  7% { opacity: .58; transform: scale(1.13) rotate(-6deg); }
+}
+.recropped-star .stellar-flare { opacity: .58; animation-name: close-starlight; }
+@keyframes close-starlight {
+  0%, 64%, 100% { opacity: .48; transform: scale(.88); }
+  21% { opacity: 1; transform: scale(1.31); }
+  38% { opacity: .79; transform: scale(1.12); }
+}
+
+.lunar-entry, .lunar-drift, .lunar-crescent, .lunar-ring { position: absolute; inset: 0; }
+.camera.awakened-sky [data-plane="moon"] .paint { animation: none; }
+.lunar-drift { animation: crescent-tide 11s ease-in-out infinite; }
+.lunar-crescent { animation: crescent-gold 6.8s -1.6s ease-in-out infinite; }
+.lunar-ring {
+  inset: -134% -178%;
+  opacity: .53;
+  background: radial-gradient(ellipse 50% 48%, #ffce926f, #e7a4ae34 29%, #a492da28 51%, transparent 100%);
+  animation: lunar-atmosphere 8.4s -2.1s ease-in-out infinite;
+}
+@keyframes crescent-tide {
+  0%, 100% { transform: none; }
+  28% { transform: translate(7%, -14%) rotate(-4deg); }
+  61% { transform: translate(-10%, 5%) rotate(3deg); }
+  82% { transform: translate(-3%, 8%) rotate(1.8deg); }
+}
+@keyframes crescent-gold {
+  0%, 100% { filter: brightness(.92) drop-shadow(0 0 3px #ffce9440); }
+  44% { filter: brightness(1.17) saturate(1.14) drop-shadow(0 0 8px #ffc9839e); }
+}
+@keyframes lunar-atmosphere {
+  0%, 100% { opacity: .26; transform: scale(.78); }
+  44% { opacity: .81; transform: scale(1.16); }
+}
+
+.camera:is(.sleeping, :not([data-sky-band="night"]))
+  :is(.sky-wash, .stellar-flare, .stellar-rays, .lunar-drift, .lunar-crescent, .lunar-ring) {
+  animation-play-state: paused;
+}
+.camera:not([data-sky-band="night"]) :is(.sky-wash, .registered-star, .lunar-ring) { visibility: hidden; }
+.camera:not([data-sky-band="night"]).awakened-sky [data-plane^="stars-"] > .paint { opacity: .82; }
+.camera.light-effects :is(.stellar-rays, .faint-star, .violet-wash) { display: none; }
+.camera.light-effects .lunar-wash { animation: none; }
+@media (max-width: 740px), (pointer: coarse) {
+  .stellar-rays, .faint-star { display: none; }
+  .violet-wash { animation: none; opacity: .40; }
+  .lunar-ring { inset: -113% -138%; }
+}
+
+.motion-off .camera :is(.sky-wash, .stellar-flare, .stellar-rays, .lunar-drift, .lunar-crescent, .lunar-ring) {
+  animation: none;
+}
+.motion-off .camera.awakened-sky [data-plane^="stars-"] > .paint { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .camera :is(.sky-wash, .stellar-flare, .stellar-rays, .lunar-drift, .lunar-crescent, .lunar-ring) {
+    animation: none !important;
+  }
+  .camera.awakened-sky [data-plane^="stars-"] > .paint { opacity: 1; }
+}

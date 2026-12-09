@@ -1,0 +1,188 @@
+/* Coursework uses the journal's paper, type, and image treatments. */
+[data-journal-page="works"] .catalogue-opening .work-meta,
+[data-journal-page="course"] [data-media-filters] {
+  display: none;
+}
+
+[data-journal-page="course"] .catalogue-opening .work-meta {
+  margin-block: 12px 0;
+}
+
+[data-journal-page="course"] .catalogue-results > .result-count {
+  position: static;
+  text-align: end;
+  margin: 0 0 6px;
+}
+
+.course-assignments {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.course-assignment {
+  padding-block: clamp(20px, 4vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+
+.assignment-heading h2 {
+  margin: 0;
+  font-family: var(--fine);
+  font-weight: 600;
+  font-size: clamp(28px, 3.45vw, 48px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.assignment-heading header > p {
+  margin-block: 9px 16px;
+  color: var(--muted);
+}
+
+.assignment-heading header > .work-meta {
+  margin-block: 6px 0;
+}
+
+.course-credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 16px 0 0;
+  font-size: .88rem;
+}
+
+.course-credits > div {
+  max-width: 72ch;
+}
+
+.course-credits dt,
+.course-skill dt,
+.course-skill blockquote strong {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.course-credits dd,
+.course-skill dd {
+  margin: 3px 0 0;
+  color: var(--muted);
+}
+
+.course-tasks, .course-skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(15px, 2.5vw, 33px);
+  margin-top: clamp(18px, 3vw, 35px);
+}
+
+.course-skills {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.course-task, .course-skill {
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--rule);
+  background: #fff9ef68;
+}
+
+.course-task h3, .course-skill h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.35vw, 34px);
+  line-height: 1.15;
+}
+
+.course-task > p, .course-skill > p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.course-task figure {
+  margin-top: 14px;
+}
+
+.course-task .film {
+  max-width: 185px;
+  margin-inline: auto;
+}
+
+.course-task figcaption {
+  font-size: .86rem;
+}
+
+.course-skill dl {
+  margin: 14px 0;
+}
+
+.course-skill dl > div + div {
+  margin-top: 12px;
+}
+
+.course-skill blockquote {
+  margin: 14px 0 6px;
+  border-inline-start: 2px solid var(--rule);
+  padding-inline-start: 12px;
+}
+
+.course-skill blockquote p {
+  margin-block: 3px 0;
+}
+
+.course-missing {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-inline-start: 2px solid #986a42;
+  background: #efd9b875;
+}
+
+.shared-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 28%);
+  align-items: center;
+  gap: 18px 30px;
+}
+
+.course-project-link {
+  display: grid;
+  justify-items: stretch;
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.course-project-link img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.course-project-link > span {
+  padding: 5px 10px;
+  color: var(--teal);
+}
+
+.course-project-link:hover > span {
+  text-decoration: underline;
+}
+
+.original-edition .film {
+  margin: 14px 0 20px;
+  width: min(100%, 300px, 37svh);
+}
+
+.credits .authorship {
+  margin-top: 0;
+}
+
+.paper-footer {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 660px) {
+  .course-tasks, .course-skills, .shared-project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-project-link {
+    max-width: 300px;
+  }
+}
