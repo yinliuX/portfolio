@@ -215,7 +215,7 @@ const portfolioData = {
         ]
       ],
       "preview": {
-        "file": "neon-gameplay.mp4",
+        "file": "neon-gameplay.mp4?v=phase12-1-av",
         "poster": "neon-combat.webp",
         "width": 1200,
         "height": 716,
@@ -224,8 +224,8 @@ const portfolioData = {
           "实机录屏"
         ],
         "caption": [
-          "Web edition of the 10.55-B gameplay recording, without audio. The high-quality original is preserved in the course archive.",
-          "10.55-B 实机录屏的网页静音版。高质量原片保留在课程档案中。"
+          "The 10.55-B course recording shows movement and combat with the original game audio.",
+          "10.55-B 课程实机录屏，展示移动和战斗，保留游戏原声。"
         ]
       },
       "gallery": [
