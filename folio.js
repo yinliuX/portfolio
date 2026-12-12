@@ -87,12 +87,9 @@ function filters(options, selected, field) {
 function card(project, view, position) {
   const imageClass = `cover ${project.coverStyle || ""}`;
   const loading = position === "archive" ? "lazy" : "eager";
-  const cover = project.cover
-    ? `<img src="media/${project.cover}" alt="" loading="${loading}" decoding="async">`
-    : phrase(["Cover pending permission", "原作封面待公开许可"], "span");
   return `<li class="work-card ${position}${project.coverStyle === "portrait" ? " portrait-work" : ""}">
     <a class="project-card" data-project="${escapeHTML(project.id)}" href="${escapeHTML(projectHash(project.id, view))}">
-      <div class="${imageClass}${project.cover ? "" : " cover-pending"}">${cover}</div>
+      <div class="${imageClass}"><img src="media/${project.cover}" alt="" loading="${loading}" decoding="async"></div>
       <div class="card-body">
         <p class="work-meta"><b ${localized(mediaLabel(project.types))}></b> ${phrase(project.context)}</p>
         <h3 ${typeof project.title === "string" ? 'lang="en"' : ""} ${localized(project.title)}></h3>
@@ -136,8 +133,8 @@ function courseTask(task, view) {
 function courseSkill(skill) {
   return `<section class="course-skill">${phrase(skill.title, "h3")}${phrase(skill.name, "p")}
     <dl>${skill.evidence.map(([label, value]) => `<div>${phrase(uiCopy[label], "dt")}${phrase(value, "dd")}</div>`).join("")}</dl>
-    ${skill.output ? `<blockquote>${phrase(uiCopy.exampleOutput, "strong")}${phrase(skill.output, "p")}</blockquote>` : ""}
-    ${skill.file ? `<a class="return-link" href="media/${skill.file}" download>${phrase(skill.downloadLabel || uiCopy.downloadSkill)} <span aria-hidden="true">↓</span></a>` : ""}
+    <blockquote>${phrase(uiCopy.exampleOutput, "strong")}${phrase(skill.output, "p")}</blockquote>
+    <a class="return-link" href="media/${skill.file}" download>${phrase(uiCopy.downloadSkill)} <span aria-hidden="true">↓</span></a>
   </section>`;
 }
 
@@ -213,8 +210,7 @@ function figure([file, alt, caption], className = "", loading = "lazy", label) {
   </figure>`;
 }
 
-function film({ file, title, caption, width, height, poster } = {}, fallbackPoster) {
-  if (!file) return "";
+function film({ file, title, caption, width, height, poster }, fallbackPoster) {
   return `<figure class="film">
     <video controls playsinline preload="none" ${width && height ? `style="--film-ratio: ${width} / ${height}"` : ""} poster="media/${poster || fallbackPoster}" ${localized(title, "-label")} src="media/${file}"></video>
     <p class="video-error" role="status" data-l10n="videoError" hidden></p>
@@ -267,8 +263,7 @@ function detail(project, view) {
   const title = heading(project.title, project.summary, cameFromFrame ? sceneReturn("room") : back,
     { meta, titleLang: typeof project.title === "string" ? "en" : "" });
   const release = project.release ? releaseLinks(project.release) : "";
-  const coverFigure = project.cover ? figure(cover, "case-cover", "eager") :
-    `<figure class="case-cover cover-pending">${phrase(["Cover pending permission", "原作封面待公开许可"], "figcaption")}</figure>`;
+  const coverFigure = figure(cover, "case-cover", "eager");
   const motionMedia = project.preview ? film(project.preview, project.cover) : "";
   const editions = project.originalGallery ? `<button type="button" class="return-link edition-jump" data-edition-jump="${view.course ? "h5" : "original"}">
     ${phrase(view.course ? ["Later H5 adaptation", "后续 H5 适配版"] : ["Original WeChat project", "原始微信成果"])}</button>` : "";
@@ -342,7 +337,7 @@ function resourceCredits() {
     ${phrase(["The notes on the LongTail Forest tutorial draw on the author’s viewing notes and the video’s public description. A complete subtitle or speech transcript was unavailable.", "《长尾森林》教程参考了本人的观看笔记和视频公开简介，未取得完整字幕或语音转录。"], "p")}
     ${phrase(["Fonts", "字体"], "h3")}
     <ul class="font-sources">${fonts.map(([name, upstream, license, note]) => `<li><strong>${name}</strong>${phrase(note, 'small')}<a href="https://github.com/google/fonts/tree/main/ofl/${upstream}" target="_blank" rel="noopener noreferrer">${phrase(['Source', '字体来源'])}</a> · <a href="fonts/OFL-${license}.txt">SIL OFL 1.1</a></li>`).join('')}</ul>
-    ${phrase(["Project cases credit the team and show gameplay, simulator recordings and design work where available. HW3 includes public Skill downloads and test cases. Photo and font credits are listed here and in the relevant case.", "案例保留团队署名，展示实机、模拟器录屏与设计成果。HW3 附公开版 Skill 与测试样例。案例与本页列出照片和字体来源。"], "p")}
+    ${phrase(["Project screenshots and recordings come from the original work. Each case credits the team and identifies its sources. NEON STRIKE credits Three.js, its course prototype and fonts. CatCare+ links to its own asset credits.", "项目截图与录屏来自各自的作品，团队署名及素材来源见对应详情。NEON STRIKE 列出 Three.js、课程原型与字体来源，喵管家保留自己的素材署名入口。"], "p")}
   </section>`;
 }
 

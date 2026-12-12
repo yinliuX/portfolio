@@ -90,8 +90,8 @@ function hw2Detail(view) {
         ${phrase(["Course Archive", "课程成果档案"], "h2")}
         <ul>${records.map(record => `<li>${phrase(record)}</li>`).join("")}</ul>
         ${phrase([
-          "The course archive preserves the Chinese and English originals. This public edition shows my budget analysis and a newly drawn summary, while team renderings remain in the private archive.",
-          "课程档案保留中英文原件。公开版展示本人预算分析与新绘摘要，团队效果图留在本地档案。"
+          "The course archive contains both the Chinese and English documents. The budget tables and drawings shown here come from the team’s proposal.",
+          "课程档案保留中英文原件。上面的预算表和效果图来自小组方案。"
         ], "p")}
       </div>
     </section>
