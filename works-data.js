@@ -23,15 +23,6 @@ const portfolioData = {
         "A 2D narrative game that begins with everyday life and turns into an investigation. I led game design and core development.",
         "一款从日常生活逐步转向调查的 2D 叙事游戏。我负责主策划和核心开发。"
       ],
-      "cover": "wake-investigation.webp",
-      "coverAlt": [
-        "The playable archive-search interface on the protagonist’s computer",
-        "主角电脑上的可交互档案检索界面"
-      ],
-      "coverCaption": [
-        "Players combine clues in the archive search to investigate a photo.",
-        "玩家在电脑里组合线索，调查一张照片。"
-      ],
       "tools": [
         "Godot",
         "FFmpeg"
@@ -80,7 +71,19 @@ const portfolioData = {
           "narrative-a8"
         ]
       ],
-      "gallery": [],
+      "gallery": [
+        [
+          "wake-investigation.webp",
+          [
+            "The playable archive-search interface on the protagonist’s computer",
+            "主角电脑上的可交互档案检索界面"
+          ],
+          [
+            "Players combine clues in the archive search to investigate a photo.",
+            "玩家在电脑里组合线索，调查一张照片。"
+          ]
+        ]
+      ],
       "process": [
         [
           [
@@ -152,8 +155,8 @@ const portfolioData = {
           "档案检索实机录屏"
         ],
         "caption": [
-          "The player adds location and date clues, runs the search and reads its result. Silent excerpt from the course trailer.",
-          "玩家加入地点与拍摄时间线索，发起检索并查看结果。节选自课程预告片，网页静音版。"
+          "An 11-second silent excerpt shows the player adding location and date clues, running the search and reading its result. The complete 3:02 course trailer is pending publication permission.",
+          "这段约 11 秒的无声节选展示玩家加入地点与拍摄时间线索、发起检索并查看结果。课程版完整预告片长 3 分 02 秒，公开许可尚未确认。"
         ]
       }
     },
@@ -395,7 +398,7 @@ const portfolioData = {
       ],
       "facts": [],
       "preview": {
-        "file": "catcare-h5-demo.mp4",
+        "file": "catcare-h5-demo.mp4?v=phase12-2",
         "poster": "catcare-h5-01-home.webp",
         "width": 390,
         "height": 844,
@@ -580,7 +583,7 @@ const portfolioData = {
         ]
       },
       "originalVideo": {
-        "file": "catcare-wechat-web.mp4",
+        "file": "catcare-wechat-web.mp4?v=phase12-2",
         "poster": "catcare-home.webp",
         "width": 342,
         "height": 740,
@@ -589,8 +592,8 @@ const portfolioData = {
           "原版微信小程序录屏"
         ],
         "caption": [
-          "The full 3:27 course capture in WeChat DevTools. Silent web edition with demo profiles.",
-          "微信开发者工具的完整课程实录，约 3 分 27 秒。网页静音版使用示例档案。"
+          "The full 3:27 course recording in WeChat DevTools, showing demo profiles. The original recording is silent.",
+          "微信开发者工具的原始完整实录，约 3 分 27 秒，展示示例档案。原始录屏无声。"
         ]
       }
     },
@@ -610,15 +613,6 @@ const portfolioData = {
       "summary": [
         "A three-chapter interactive story. I worked on the first chapter, where players steady drifting words to piece together a missing afternoon.",
         "三章互动故事。我主要做第一章：玩家稳住漂浮的词句，一点点找回那个下午的记忆。"
-      ],
-      "cover": "memory-public.svg",
-      "coverAlt": [
-        "Dissociative Memory: original contribution diagram",
-        "解离性记忆交互叙事：原创贡献图解"
-      ],
-      "coverCaption": [
-        "This public edition uses an original contribution diagram. Team screenshots, recordings and audio are not redistributed while their publication permissions remain unconfirmed.",
-        "公开版使用原创贡献图解。团队截图、录屏与音轨的转载许可尚未确认，暂不在本站分发。"
       ],
       "tools": [
         "HTML",
@@ -715,8 +709,8 @@ const portfolioData = {
           "小组完成三章。本案例记录本人在第一章对话及碎片交互中的工作。"
         ],
         "sources": [
-          "The case summarises my contribution from the archived project documentation. The diagram was created for this portfolio; it is not a screenshot. Team credits are retained.",
-          "案例依据归档项目资料概述本人贡献。图解为本作品集新绘，非游戏截图。团队合作署名保留。"
+          "Group 4’s original chapter files, scene images and report appendix.",
+          "第 4 组原始章节源码、场景图和小组报告附录。"
         ]
       },
       "coverStyle": ""
@@ -735,15 +729,6 @@ const portfolioData = {
       "summary": [
         "A four-level puzzle-platformer. I led programming and proposed the Echo mechanic, which lets players use their previous actions to open a new route.",
         "四关平台解谜游戏。我负责主要程序开发，也提出了「回声」机制，让玩家用上一轮留下的动作开辟新路线。"
-      ],
-      "cover": "sea-public.svg",
-      "coverAlt": [
-        "The Sea Remembers: original contribution diagram",
-        "h：原创贡献图解"
-      ],
-      "coverCaption": [
-        "This public edition uses an original contribution diagram. Team screenshots, recordings and audio are not redistributed while their publication permissions remain unconfirmed.",
-        "公开版使用原创贡献图解。团队截图、录屏与音轨的转载许可尚未确认，暂不在本站分发。"
       ],
       "tools": [
         "Unity",
@@ -849,8 +834,8 @@ const portfolioData = {
           "小组完成四个可玩关卡，组合木箱、回声与世界切换。本案例记录本人的程序与试玩工作。"
         ],
         "sources": [
-          "The case summarises my contribution from the archived project documentation. The diagram was created for this portfolio; it is not a screenshot. Team credits are retained.",
-          "案例依据归档项目资料概述本人贡献。图解为本作品集新绘，非游戏截图。团队合作署名保留。"
+          "The Sea Remembers design document, team gameplay recording and Unity scene credits. The build credits Kenney’s Simplified Platformer Pack, OceanKing via Pixabay and sfxr.me.",
+          "来源为 The Sea Remembers 设计文档、小组实机录像及 Unity 场景署名。工程署名包含 Kenney 的 Simplified Platformer Pack、Pixabay 上的 OceanKing 与 sfxr.me。"
         ]
       },
       "coverStyle": ""
@@ -871,15 +856,6 @@ const portfolioData = {
       "summary": [
         "A 2.5D strategy game about guiding memory clouds to their stations. I was the lead programmer on the GameJam team.",
         "一款在梦境车站给记忆云团规划路线的 2.5D 策略游戏。我在 GameJam 小组担任主程序。"
-      ],
-      "cover": "dream-train-public.svg",
-      "coverAlt": [
-        "The Last Train of Dreams: original contribution diagram",
-        "梦的末班车：原创贡献图解"
-      ],
-      "coverCaption": [
-        "This public edition uses an original contribution diagram. Team screenshots, recordings and audio are not redistributed while their publication permissions remain unconfirmed.",
-        "公开版使用原创贡献图解。团队截图、录屏与音轨的转载许可尚未确认，暂不在本站分发。"
       ],
       "release": {
         "live": "https://www.taptap.cn/app/956025?os=pc",
@@ -971,8 +947,8 @@ const portfolioData = {
           "成品有两关教学、两关后续关卡和多个结局。"
         ],
         "sources": [
-          "The case summarises my contribution from the archived project documentation. The diagram was created for this portfolio; it is not a screenshot. Team credits are retained.",
-          "案例依据归档项目资料概述本人贡献。图解为本作品集新绘，非游戏截图。团队合作署名保留。"
+          "Welink’s TapTap game page and public devlogs #01–05, plus gameplay images supplied with the project materials.",
+          "Welink 的 TapTap 作品页、公开开发日志 #01–05，以及项目资料中的实机画面。"
         ]
       },
       "coverStyle": ""

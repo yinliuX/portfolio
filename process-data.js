@@ -210,7 +210,7 @@ const processStory = {
         ]
       ],
       "video": {
-        "file": "process-opening-clip.mp4",
+        "file": "process-opening-clip.mp4?v=phase12-2",
         "poster": "process-opening.webp",
         "width": 960,
         "height": 600,
@@ -308,7 +308,7 @@ const processStory = {
         ]
       ],
       "video": {
-        "file": "process-scroll.mp4",
+        "file": "process-scroll.mp4?v=phase12-2",
         "poster": "process-window-after.webp",
         "title": [
           "Through the window and under the table",

@@ -66,6 +66,8 @@
 .case-opening .case-release { margin: 0; gap: 3px 16px; }
 .case-release .paper-button { min-height: 48px; padding-inline: 19px; font-size: .95rem; }
 .case-opening .case-cover img { aspect-ratio: var(--cover-ratio, 16 / 9); object-fit: contain; background: #262c2a; }
+.paper .cover-pending { display: grid; place-items: center; text-align: center; font-size: .92rem; color: #564837; background: #e5dac7; }
+.paper .case-cover.cover-pending { aspect-ratio: 16 / 9; margin: 0; }
 .case-opening[data-case="neon-strike"] { --cover-ratio: 960 / 572; }
 .paper figcaption { font-size: .92rem; line-height: 1.55; }
 .case-hero.media-spread {

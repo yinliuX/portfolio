@@ -87,9 +87,12 @@ function filters(options, selected, field) {
 function card(project, view, position) {
   const imageClass = `cover ${project.coverStyle || ""}`;
   const loading = position === "archive" ? "lazy" : "eager";
+  const cover = project.cover
+    ? `<img src="media/${project.cover}" alt="" loading="${loading}" decoding="async">`
+    : phrase(["Cover pending permission", "原作封面待公开许可"], "span");
   return `<li class="work-card ${position}${project.coverStyle === "portrait" ? " portrait-work" : ""}">
     <a class="project-card" data-project="${escapeHTML(project.id)}" href="${escapeHTML(projectHash(project.id, view))}">
-      <div class="${imageClass}"><img src="media/${project.cover}" alt="" loading="${loading}" decoding="async"></div>
+      <div class="${imageClass}${project.cover ? "" : " cover-pending"}">${cover}</div>
       <div class="card-body">
         <p class="work-meta"><b ${localized(mediaLabel(project.types))}></b> ${phrase(project.context)}</p>
         <h3 ${typeof project.title === "string" ? 'lang="en"' : ""} ${localized(project.title)}></h3>
@@ -264,7 +267,8 @@ function detail(project, view) {
   const title = heading(project.title, project.summary, cameFromFrame ? sceneReturn("room") : back,
     { meta, titleLang: typeof project.title === "string" ? "en" : "" });
   const release = project.release ? releaseLinks(project.release) : "";
-  const coverFigure = figure(cover, "case-cover", "eager");
+  const coverFigure = project.cover ? figure(cover, "case-cover", "eager") :
+    `<figure class="case-cover cover-pending">${phrase(["Cover pending permission", "原作封面待公开许可"], "figcaption")}</figure>`;
   const motionMedia = project.preview ? film(project.preview, project.cover) : "";
   const editions = project.originalGallery ? `<button type="button" class="return-link edition-jump" data-edition-jump="${view.course ? "h5" : "original"}">
     ${phrase(view.course ? ["Later H5 adaptation", "后续 H5 适配版"] : ["Original WeChat project", "原始微信成果"])}</button>` : "";

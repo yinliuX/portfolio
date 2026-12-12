@@ -134,14 +134,14 @@ const coursework = [
           "《Dimension Shift》用点和线框图形表现维度的变化。"
         ],
         "video": {
-          "file": "hw1-dimension-shift.mp4",
+          "file": "hw1-dimension-shift.mp4?v=phase12-2",
           "poster": "hw1-dimension-shift-poster.webp",
           "width": 1080,
           "height": 1920,
           "title": "Dimension Shift",
           "caption": [
-            "Original vertical course film · 15 seconds",
-            "原始竖屏课程视频 · 15 秒"
+            "Original 15-second vertical film. The original soundtrack is pending publication permission.",
+            "原版 15 秒竖屏画面。原音轨的公开许可尚未确认。"
           ]
         }
       },
