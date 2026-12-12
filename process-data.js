@@ -141,6 +141,17 @@ const processStory = {
             "Room layouts explored different places for the work and its index.",
             "房间方案比较了作品入口和目录可以放在哪里。"
           ]
+        ],
+        [
+          "process-figma.webp",
+          [
+            "Archived Figma board with desktop and mobile compositions",
+            "Figma 存档中的桌面和手机构图"
+          ],
+          [
+            "The Figma board set out the scroll sequence, including separate crops for narrow screens.",
+            "Figma 设计板把连续场景排在一起，另看窄屏下每幅画该保留哪里。"
+          ]
         ]
       ]
     },
@@ -295,7 +306,19 @@ const processStory = {
             "信纸和旁边的地毯笔触来自同一幅修订原画。"
           ]
         ]
-      ]
+      ],
+      "video": {
+        "file": "process-scroll.mp4",
+        "poster": "process-window-after.webp",
+        "title": [
+          "Through the window and under the table",
+          "穿过暖窗，钻到桌下"
+        ],
+        "caption": [
+          "Silent browser recording of the early room prototype. The scroll goes inside, under the table and back outside.",
+          "早期室内原型的浏览器实录，无声。镜头进屋、钻到桌下，再反向回到室外。"
+        ]
+      }
     },
     {
       "title": [

@@ -6,12 +6,14 @@ This is Yiming Hu’s public portfolio. The author directed and selected the wor
 
 ## 公开版素材范围 / Public edition
 
-- 醒来之前、第 4 组解离性记忆交互叙事、The Sea Remembers、梦的末班车和 HW2 保留真实合作署名与本人贡献。未经确认的团队截图、视频、音乐和方案效果图不在本站分发。替代图为本站原创贡献/预算图解，非实机截图。梦的末班车保留 TapTap 官方入口和公开日志。
-- Team cases retain truthful credits and contributions. Uncleared team screenshots, video, music and renderings are omitted. Original contribution/budget diagrams are explicitly labelled; they are not gameplay screenshots. The published TapTap project remains linked.
-- NEON STRIKE 是个人课程项目；采用课程原型、MIT 许可 Three.js 和 OFL 字体。CatCare+ 是个人课程项目及独立标明的后续 H5 适配。H5 猫图为 CC0 和 CC BY-SA 4.0，完整署名及修改说明见 https://yinliux.github.io/catcare-plus/credits.html 。原微信版本使用本人原创功能图解，模拟器媒体中的照片许可未确认，因此不分发；H5 实录只展示示例档案。
-- HW1《Dimension Shift》与其余保留视频均制作网页静音版，不分发原音轨。高质量原片与课程提交不变。
-- HW3 公开本人功能设计、方法说明和测试概况；原 ZIP、书籍摘录、视频转写与私人调用记录不提供下载。来源仅作为研究依据，不授予第三方材料转载许可。
-- All retained videos are silent web editions. HW3 documents original functionality, design and test summaries; source archives, quotations, transcripts and private runs are not redistributed.
+- 《醒来之前》展示第 4 天档案检索的实机截图和实录片段，完整协作署名见案例。第 4 组解离性记忆交互叙事、The Sea Remembers、梦的末班车和 HW2 保留合作署名与本人贡献。TapTap 作品页和发布日志展示《梦的末班车》的官方实机和图集。
+- Before We Wake shows a screenshot and recorded gameplay from its Day 4 archive search. Team credits appear in each case. The Last Train of Dreams links to its official gameplay and gallery on TapTap.
+- NEON STRIKE 使用课程原型、MIT 许可 Three.js 和 OFL 字体。喵管家展示原版微信模拟器画面和后续 H5 适配版。猫图署名、CC0 及 CC BY-SA 4.0 许可与裁切说明见 [CatCare+ 素材页](https://yinliux.github.io/catcare-plus/credits.html)。
+- 原微信模拟器内的橘猫图是 CC0 原图衍生文件的顺时针 90° 转向版本。英短裁切仍遵循 CC BY-SA 4.0。室内三个画框使用本网站案例中的真实画面。
+- The CatCare+ case contains original WeChat simulator footage and a separate H5 adaptation. The original simulator uses a 90° clockwise rotation of the CC0 tabby photo and the credited CC BY-SA 4.0 British Shorthair crop. The [CatCare+ credits](https://yinliux.github.io/catcare-plus/credits.html) link to the source images.
+- HW1《Dimension Shift》、NEON STRIKE 与喵管家录屏使用网页静音版。Process 提供真实开场与滚动实录及 Figma 存档图。
+- HW3 提供两份公开版 Skill、实际示例与测试输入。研究摘录、转写和私人调用记录保留在课程档案。
+- The HW3 downloads include both Skills, worked examples and the public test prompts. Process includes the archived Figma board and two original browser recordings.
 
 ## 网站参考 / References
 

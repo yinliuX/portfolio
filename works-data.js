@@ -23,14 +23,14 @@ const portfolioData = {
         "A 2D narrative game that begins with everyday life and turns into an investigation. I led game design and core development.",
         "一款从日常生活逐步转向调查的 2D 叙事游戏。我负责主策划和核心开发。"
       ],
-      "cover": "before-we-wake-public.svg",
+      "cover": "wake-investigation.webp",
       "coverAlt": [
-        "Before We Wake: original contribution diagram",
-        "醒来之前：原创贡献图解"
+        "The playable archive-search interface on the protagonist’s computer",
+        "主角电脑上的可交互档案检索界面"
       ],
       "coverCaption": [
-        "This public edition uses an original contribution diagram. Team screenshots, recordings and audio are not redistributed while their publication permissions remain unconfirmed.",
-        "公开版使用原创贡献图解。团队截图、录屏与音轨的转载许可尚未确认，暂不在本站分发。"
+        "Players combine clues in the archive search to investigate a photo.",
+        "玩家在电脑里组合线索，调查一张照片。"
       ],
       "tools": [
         "Godot",
@@ -129,15 +129,33 @@ const portfolioData = {
           "先通过日常活动建立熟悉感，再让玩家调查这个世界发生了哪些变化。"
         ],
         "outcome": [
-          "The playable story covers Days 1–5, and the team made a trailer. This public case documents my design and implementation work.",
-          "可玩剧情覆盖第一至第五天，小组另制作了预告片。公开案例记录本人的设计与实现工作。"
+          "The playable story covers Days 1 to 5. The trailer opens with a walk, a conversation and a game of fetch before turning towards the forest.",
+          "游戏可以从第一天玩到第五天。预告片从散步、对话和捡球开始，随后转向森林。"
         ],
         "sources": [
-          "The case summarises my contribution from the archived project documentation. The diagram was created for this portfolio; it is not a screenshot. Team credits are retained.",
-          "案例依据归档项目资料概述本人贡献。图解为本作品集新绘，非游戏截图。团队合作署名保留。"
+          "Day 4 archive-search gameplay UI, Group 7’s Assignment 4 design deck, and the Assignment 8 presentation and shot list.",
+          "第 4 天档案检索的实机界面、第 7 组作业 4 叙事方案、作业 8 汇报与镜头表。"
         ]
       },
-      "coverStyle": ""
+      "coverStyle": "",
+      "preview": {
+        "file": "wake-investigation-web.mp4",
+        "poster": "wake-investigation.webp",
+        "width": 1280,
+        "height": 720,
+        "heading": [
+          "Day 4 gameplay",
+          "第 4 天实机"
+        ],
+        "title": [
+          "Archive search gameplay",
+          "档案检索实机录屏"
+        ],
+        "caption": [
+          "The player adds location and date clues, runs the search and reads its result. Silent excerpt from the course trailer.",
+          "玩家加入地点与拍摄时间线索，发起检索并查看结果。节选自课程预告片，网页静音版。"
+        ]
+      }
     },
     {
       "id": "neon-strike",
@@ -482,14 +500,36 @@ const portfolioData = {
       ],
       "originalGallery": [
         [
-          "catcare-original-public.svg",
+          "catcare-home.webp",
           [
-            "Original CatCare+ feature diagram; not a screenshot",
-            "喵管家原版功能原创图解，非截图"
+            "Home in the original WeChat simulator",
+            "原版微信模拟器首页"
           ],
           [
-            "Original mini-program feature overview. The public case omits simulator media with unverified photo permissions; the licensed H5 media remains below.",
-            "原小程序功能概览。公开版不分发照片许可未确认的模拟器媒体；后续 H5 的已署名素材独立展示。"
+            "October Mini Program · Home",
+            "10 月小程序 · 首页"
+          ]
+        ],
+        [
+          "catcare-health.webp",
+          [
+            "Health in the original WeChat simulator",
+            "原版微信模拟器健康页"
+          ],
+          [
+            "October Mini Program · Health",
+            "10 月小程序 · 健康"
+          ]
+        ],
+        [
+          "catcare-records.webp",
+          [
+            "Records in the original WeChat simulator",
+            "原版微信模拟器记录页"
+          ],
+          [
+            "October Mini Program · Records",
+            "10 月小程序 · 记录"
           ]
         ]
       ],
@@ -535,8 +575,22 @@ const portfolioData = {
           "已发布的 H5 版可在浏览器中完成日常照护与记录回顾。操作录屏使用示例档案，展示从录入到导出周报的流程。"
         ],
         "sources": [
-          "The original WeChat project is documented with my feature diagram. Later H5 screenshots and silent walkthrough retain the published photo credits and licences.",
-          "原微信项目以本人功能图解记录。后续 H5 截图与静音实录保留已发布的猫图署名及许可。"
+          "The original WeChat simulator captures and later H5 footage are shown in their respective sections. Demo photo credits are linked with the project.",
+          "原版微信模拟器及后续 H5 实录分别列在各自板块。示例照片来源见项目的素材署名。"
+        ]
+      },
+      "originalVideo": {
+        "file": "catcare-wechat-web.mp4",
+        "poster": "catcare-home.webp",
+        "width": 342,
+        "height": 740,
+        "title": [
+          "Original WeChat Mini Program recording",
+          "原版微信小程序录屏"
+        ],
+        "caption": [
+          "The full 3:27 course capture in WeChat DevTools. Silent web edition with demo profiles.",
+          "微信开发者工具的完整课程实录，约 3 分 27 秒。网页静音版使用示例档案。"
         ]
       }
     },

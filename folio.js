@@ -134,7 +134,7 @@ function courseSkill(skill) {
   return `<section class="course-skill">${phrase(skill.title, "h3")}${phrase(skill.name, "p")}
     <dl>${skill.evidence.map(([label, value]) => `<div>${phrase(uiCopy[label], "dt")}${phrase(value, "dd")}</div>`).join("")}</dl>
     ${skill.output ? `<blockquote>${phrase(uiCopy.exampleOutput, "strong")}${phrase(skill.output, "p")}</blockquote>` : ""}
-    ${skill.file ? `<a class="return-link" href="media/${skill.file}" download>${phrase(uiCopy.downloadSkill)} <span aria-hidden="true">↓</span></a>` : ""}
+    ${skill.file ? `<a class="return-link" href="media/${skill.file}" download>${phrase(skill.downloadLabel || uiCopy.downloadSkill)} <span aria-hidden="true">↓</span></a>` : ""}
   </section>`;
 }
 
@@ -338,7 +338,7 @@ function resourceCredits() {
     ${phrase(["The notes on the LongTail Forest tutorial draw on the author’s viewing notes and the video’s public description. A complete subtitle or speech transcript was unavailable.", "《长尾森林》教程参考了本人的观看笔记和视频公开简介，未取得完整字幕或语音转录。"], "p")}
     ${phrase(["Fonts", "字体"], "h3")}
     <ul class="font-sources">${fonts.map(([name, upstream, license, note]) => `<li><strong>${name}</strong>${phrase(note, 'small')}<a href="https://github.com/google/fonts/tree/main/ofl/${upstream}" target="_blank" rel="noopener noreferrer">${phrase(['Source', '字体来源'])}</a> · <a href="fonts/OFL-${license}.txt">SIL OFL 1.1</a></li>`).join('')}</ul>
-    ${phrase(["Team cases use original contribution diagrams and retain team credits. Uncleared team media and HW3 source downloads are omitted. Public videos are silent. NEON STRIKE and CatCare+ retain their asset credits.", "团队案例使用原创贡献图解，保留合作署名。许可未确认的团队媒体及 HW3 原始下载包不公开分发。公开视频均为静音版。NEON STRIKE 与喵管家保留素材来源。"], "p")}
+    ${phrase(["Project cases credit the team and show gameplay, simulator recordings and design work where available. HW3 includes public Skill downloads and test cases. Photo and font credits are listed here and in the relevant case.", "案例保留团队署名，展示实机、模拟器录屏与设计成果。HW3 附公开版 Skill 与测试样例。案例与本页列出照片和字体来源。"], "p")}
   </section>`;
 }
 

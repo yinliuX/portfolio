@@ -84,8 +84,8 @@ const coursework = [
         "WorkBuddy"
       ],
       "sources": [
-        "Original web project screenshots and a silent web edition of the Dimension Shift visual work.",
-        "原作网页截图，以及《Dimension Shift》视觉作品的网页静音版。"
+        "The archived web projects supplied the screenshots. The video is the original 1080 × 1920 course file.",
+        "网页部分采用原作归档截图。视频为 1080 × 1920 的原始课程文件。"
       ]
     },
     "tasks": [
@@ -140,8 +140,8 @@ const coursework = [
           "height": 1920,
           "title": "Dimension Shift",
           "caption": [
-            "Original 15-second visual work · silent web edition; original audio is not redistributed.",
-            "15 秒原创视觉作品的网页静音版，不分发原音轨。"
+            "Original vertical course film · 15 seconds",
+            "原始竖屏课程视频 · 15 秒"
           ]
         }
       },
@@ -217,28 +217,44 @@ const coursework = [
           "Habit Stacking & Cue Selection",
           "习惯叠加与提示选择"
         ],
+        "file": "hw3-book-to-skill-public.zip",
         "evidence": [
+          [
+            "skillExtract",
+            [
+              "James Clear’s Atomic Habits, Chinese edition (2019). The source review focused on concrete cues in chapter 5 and checked 54 quotations against the extracted PDF text.",
+              "来源为 James Clear 的《掌控习惯》2019 年中文版。聚焦第 5 章的具体提示，将 54 处引文回查至 PDF 文本。"
+            ]
+          ],
           [
             "skillDesign",
             [
-              "I designed a structured check for choosing a repeatable cue: timing, frequency and an immediately actionable next step.",
-              "我设计了结构化检查：从时间、频率和能否立即行动三个方面，选择可重复的习惯提示。"
+              "Give the Skill a habit you want to start and candidate routines. It checks whether the cue falls in a busy period, occurs frequently enough and points to an action you can start immediately.",
+              "输入想养成的新习惯与候选日常动作。Skill 检查提示是否避开忙乱时段、出现频率是否匹配，以及能否触发可立即开始的行动。"
+            ]
+          ],
+          [
+            "skillRun",
+            [
+              "In the submitted run, the Skill asked about the student’s routine before suggesting when to review class notes. It proposed a time-and-place fallback if the routine fails.",
+              "在提交的实际调用中，Skill 先问每天的安排，再建议什么时候整理课程笔记，并为日程失效的情况提供固定时间和地点的备选方案。"
             ]
           ],
           [
             "skillTest",
             [
-              "The course archive records ten blind tests, including cases where the Skill should not activate.",
-              "课程档案记录了十个盲测案例，包含不应触发 Skill 的情况。"
-            ]
-          ],
-          [
-            "skillExtract",
-            [
-              "The public edition documents my design method. Book excerpts, transcripts, private prompts and the original downloadable archives are not redistributed.",
-              "公开版记录本人设计方法，不分发书籍摘录、转写材料、私人提示词及原下载包。"
+              "All ten blind tests passed, including tasks that the Skill was expected to turn down.",
+              "十个盲测案例全部通过，其中也包括不该触发这个 Skill 的任务。"
             ]
           ]
+        ],
+        "output": [
+          "After showering and returning to my desk, I’ll open my notes and review them for ten minutes.",
+          "洗完澡坐回书桌后，摊开当天的课程笔记，整理十分钟。"
+        ],
+        "downloadLabel": [
+          "Download the public Skill and test cases",
+          "下载公开版 Skill 与测试样例"
         ]
       },
       {
@@ -247,28 +263,44 @@ const coursework = [
           "Tiebreaker Selection & Design",
           "破平规则选择与设计"
         ],
+        "file": "hw3-video-to-skill-public.zip",
         "evidence": [
+          [
+            "skillExtract",
+            [
+              "Bilibili lecture BV1WagG6KESX (52:35). A timestamped speech-to-text transcript supported extraction of the tiebreaker section at 22:08–29:09.",
+              "来源为 B 站桌游结算机制讲解 BV1WagG6KESX（52 分 35 秒），利用带时间戳的语音转写提取 22:08–29:09 的破平规则段落。"
+            ]
+          ],
           [
             "skillDesign",
             [
-              "I designed a structured comparison of tie-breaking rules: what tied, whether one winner is needed, what the rule rewards and the cost of judging.",
-              "我设计了破平规则的结构化比较：先明确并列对象、是否必须唯一胜者、规则奖励什么，以及评审成本。"
+              "Describe what tied, whether a sole winner is required, what the rule should reward and how much extra judging it can take. The Skill suggests a rule with a board-game precedent, trade-offs and draft wording.",
+              "输入并列项、是否需要唯一胜者、希望奖励什么与可接受的额外评审成本。Skill 给出候选规则、桌游原型、代价与可用的规则条文。"
+            ]
+          ],
+          [
+            "skillRun",
+            [
+              "A trial applied the method to two student works tied at 88 points. It evaluated prize allocation and exhibition order separately, and flagged the risk of treating the number of cited assets as a proxy for originality.",
+              "一次实际调用用两份同为 88 分的课程作品检验方法。它分别处理奖项归属与展出顺序，并指出用引用素材数量代替原创性判断的风险。"
             ]
           ],
           [
             "skillTest",
             [
-              "The course archive records ten blind tests, including cases where the Skill should not activate.",
-              "课程档案记录了十个盲测案例，包含不应触发 Skill 的情况。"
-            ]
-          ],
-          [
-            "skillExtract",
-            [
-              "The public edition documents my design method. Book excerpts, transcripts, private prompts and the original downloadable archives are not redistributed.",
-              "公开版记录本人设计方法，不分发书籍摘录、转写材料、私人提示词及原下载包。"
+              "All ten blind tests passed. Prompts about voting rules and judge bias correctly left this Skill inactive.",
+              "十个盲测案例全部通过。问到投票机制和评委偏袒时，Skill 都没有被误触发。"
             ]
           ]
+        ],
+        "output": [
+          "Where exhibition order alone is at stake, the works can share the rank. Submission order can be used to hang them.",
+          "仅安排展出时，两件作品可保留并列名次，布展先后按提交顺序安排。"
+        ],
+        "downloadLabel": [
+          "Download the public Skill and test cases",
+          "下载公开版 Skill 与测试样例"
         ]
       }
     ]
